@@ -1,0 +1,198 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), Georgia, serif;
+  --font-script: var(--font-script), cursive;
+
+  --color-blush: #f8dde3;
+  --color-ivory: #fff9f5;
+  --color-rose: #d98c9b;
+  --color-burgundy: #722f45;
+  --color-gold: #d6b77a;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: light;
+  --background: #fff9f5;
+  --foreground: #4a1f2e;
+  --card: #ffffff;
+  --card-foreground: #4a1f2e;
+  --popover: #ffffff;
+  --popover-foreground: #4a1f2e;
+  --primary: #722f45;
+  --primary-foreground: #fff9f5;
+  --secondary: #f8dde3;
+  --secondary-foreground: #722f45;
+  --muted: #f8dde3;
+  --muted-foreground: #8a5566;
+  --accent: #d6b77a;
+  --accent-foreground: #4a1f2e;
+  --destructive: #b3261e;
+  --border: #ecd3d9;
+  --input: #ecd3d9;
+  --ring: #d98c9b;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  ::selection {
+    background: #f8dde3;
+    color: #722f45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.paper-texture {
+  background-color: #fff9f5;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(248, 221, 227, 0.55), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(214, 183, 122, 0.18), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(114, 47, 69, 0.018) 0 1px, transparent 1px 28px);
+}
+
+.gold-text {
+  background: linear-gradient(100deg, #b8924f 0%, #d6b77a 35%, #f3e2b8 50%, #d6b77a 65%, #a9823f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes polaroid-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes photo-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes note-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+@keyframes seal-pulse {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 0.45;
+  }
+  50% {
+    scale: 1.24;
+    opacity: 0;
+  }
+}
+
+.polaroid-float {
+  translate: 0 0;
+  scale: 1;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: polaroid-float 5.6s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+  }
+}
+
+.polaroid-float:hover,
+.polaroid-float:focus-within {
+  @media (prefers-reduced-motion: no-preference) {
+    animation-play-state: paused;
+  }
+}
+
+.note-float {
+  translate: 0 0;
+  scale: 1;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: note-float 4.8s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+  }
+}
+
+.note-float:hover,
+.note-float:focus-within {
+  @media (prefers-reduced-motion: no-preference) {
+    animation-play-state: paused;
+  }
+}
+
+.note-seal-ring {
+  scale: 1;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: seal-pulse 2.8s ease-out infinite;
+    animation-delay: var(--float-delay, 0s);
+  }
+}
+
+.photo-shimmer {
+  background-image: linear-gradient(110deg, #f8dde3 25%, #fff9f5 45%, #f8dde3 65%);
+  background-size: 200% 100%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: photo-shimmer 1.5s linear infinite;
+  }
+}
